@@ -40,14 +40,15 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
 
         try:
             response = await call_next(request)
-        except Exception:
+        except Exception as exc:
             duration_ms = round((time.perf_counter() - start_time) * 1000, 2)
-            logger.exception(
-                "request_failed request_id=%s method=%s path=%s status_code=500 duration_ms=%.2f",
+            logger.error(
+                "request_failed request_id=%s method=%s path=%s duration_ms=%.2f error=%s",
                 request_id,
                 request.method,
                 request.url.path,
                 duration_ms,
+                exc,
                 extra={
                     "request_id": request_id,
                     "method": request.method,
@@ -81,7 +82,7 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
 
 
 def configure_cors(app: FastAPI) -> None:
-    allow_credentials = settings.CORS_ORIGINS != ["*"]
+    allow_credentials = "*" not in settings.CORS_ORIGINS
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.CORS_ORIGINS,

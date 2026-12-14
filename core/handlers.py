@@ -24,6 +24,7 @@ def _error_json_response(
     code: str,
     message: str,
     details: Any = None,
+    extra_headers: dict[str, str] | None = None,
 ) -> JSONResponse:
     request_id = _get_request_id(request)
     payload = ErrorResponse(
@@ -35,11 +36,13 @@ def _error_json_response(
             request_id=request_id,
         ),
     )
-    headers = {"X-Request-ID": request_id} if request_id else None
+    headers: dict[str, str] = dict(extra_headers) if extra_headers else {}
+    if request_id:
+        headers["X-Request-ID"] = request_id
     return JSONResponse(
         status_code=status_code,
         content=payload.model_dump(),
-        headers=headers,
+        headers=headers or None,
     )
 
 
@@ -66,6 +69,7 @@ async def _http_exception_handler(
         code=f"HTTP_{exc.status_code}",
         message=message,
         details=details,
+        extra_headers=getattr(exc, "headers", None),
     )
 
 

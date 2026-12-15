@@ -81,6 +81,17 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             request_id_ctx.reset(token)
 
 
+def configure_logging() -> None:
+    clinic_logger = logging.getLogger("clinic_api")
+    clinic_logger.setLevel(logging.INFO)
+    if not clinic_logger.handlers:
+        handler = logging.StreamHandler()
+        handler.setFormatter(
+            logging.Formatter("%(asctime)s %(levelname)s %(name)s %(message)s")
+        )
+        clinic_logger.addHandler(handler)
+
+
 def configure_cors(app: FastAPI) -> None:
     allow_credentials = "*" not in settings.CORS_ORIGINS
     app.add_middleware(

@@ -41,7 +41,7 @@ def _error_json_response(
         headers["X-Request-ID"] = request_id
     return JSONResponse(
         status_code=status_code,
-        content=payload.model_dump(),
+        content=jsonable_encoder(payload.model_dump()),
         headers=headers or None,
     )
 

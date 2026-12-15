@@ -86,8 +86,10 @@ class AuthService:
         await self.cache.revoke_jti(jti, _remaining_ttl_seconds(payload))
         return _issue_token_pair(user)
 
-    async def logout(self, data: RefreshRequest) -> None:
+    async def logout(self, data: RefreshRequest, current_user: User) -> None:
         payload = decode_token(data.refresh_token, expected_type="refresh")
+        if payload.get("sub") != str(current_user.id):
+            raise UnauthorizedException("Refresh-токен не принадлежит текущему пользователю")
         jti = str(payload["jti"])
         await self.cache.revoke_jti(jti, _remaining_ttl_seconds(payload))
 

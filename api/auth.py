@@ -45,10 +45,10 @@ async def refresh(
 @router.post("/logout", response_model=MessageResponse, status_code=status.HTTP_200_OK)
 async def logout(
     payload: RefreshRequest,
-    _: User = Depends(get_current_user),
+    current_user: User = Depends(get_current_user),
     service: AuthService = Depends(),
 ) -> MessageResponse:
-    await service.logout(payload)
+    await service.logout(payload, current_user)
     return MessageResponse(message="Выход выполнен успешно")
 
 

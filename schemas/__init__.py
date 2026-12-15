@@ -6,6 +6,7 @@ from schemas.auth import (
     UserMeOut,
 )
 from schemas.common import ErrorDetail, ErrorResponse, MessageResponse, PaginatedResponse
+from schemas.users import UserCreate, UserOut, UserUpdate
 
 __all__ = [
     "ErrorDetail",
@@ -16,5 +17,8 @@ __all__ = [
     "RefreshRequest",
     "RegisterRequest",
     "TokenPairOut",
+    "UserCreate",
     "UserMeOut",
+    "UserOut",
+    "UserUpdate",
 ]

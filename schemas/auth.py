@@ -1,6 +1,9 @@
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+
+from schemas.common import strip_string_value, validate_password_byte_length
 
 
 class RegisterRequest(BaseModel):
@@ -8,17 +11,25 @@ class RegisterRequest(BaseModel):
     email: EmailStr
     password: str = Field(min_length=6)
 
+    @field_validator("username", mode="before")
+    @classmethod
+    def strip_username(cls, value: Any) -> Any:
+        return strip_string_value(value)
+
     @field_validator("password")
     @classmethod
-    def validate_password_byte_length(cls, value: str) -> str:
-        if len(value.encode("utf-8")) > 72:
-            raise ValueError("Пароль не должен превышать 72 байта")
-        return value
+    def check_password_byte_length(cls, value: str) -> str:
+        return validate_password_byte_length(value)
 
 
 class LoginRequest(BaseModel):
     username: str = Field(min_length=1, max_length=64)
     password: str = Field(min_length=1)
+
+    @field_validator("username", mode="before")
+    @classmethod
+    def strip_username(cls, value: Any) -> Any:
+        return strip_string_value(value)
 
 
 class RefreshRequest(BaseModel):

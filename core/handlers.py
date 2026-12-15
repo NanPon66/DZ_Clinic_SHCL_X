@@ -5,6 +5,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from sqlalchemy.exc import IntegrityError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from core.exceptions import AppException
@@ -86,6 +87,21 @@ async def _validation_exception_handler(
     )
 
 
+async def _integrity_error_handler(request: Request, exc: IntegrityError) -> JSONResponse:
+    logger.warning(
+        "integrity_error request_id=%s path=%s",
+        _get_request_id(request),
+        request.url.path,
+    )
+    return _error_json_response(
+        request=request,
+        status_code=409,
+        code="DUPLICATE_ENTITY",
+        message="Запись уже существует",
+        details=None,
+    )
+
+
 async def _unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     request_id = _get_request_id(request)
     logger.exception(
@@ -107,4 +123,5 @@ def register_exception_handlers(app: FastAPI) -> None:
     app.add_exception_handler(StarletteHTTPException, _http_exception_handler)
     app.add_exception_handler(HTTPException, _http_exception_handler)
     app.add_exception_handler(RequestValidationError, _validation_exception_handler)
+    app.add_exception_handler(IntegrityError, _integrity_error_handler)
     app.add_exception_handler(Exception, _unhandled_exception_handler)

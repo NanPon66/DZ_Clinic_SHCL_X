@@ -6,6 +6,7 @@ from fastapi import FastAPI
 
 import models  # noqa: F401
 from api.auth import router as auth_router
+from api.users import router as users_router
 from core.config import settings
 from core.database import async_session_factory, init_models
 from core.handlers import register_exception_handlers
@@ -38,6 +39,7 @@ register_exception_handlers(app)
 app.add_middleware(RequestLoggingMiddleware)
 configure_cors(app)
 app.include_router(auth_router)
+app.include_router(users_router)
 
 
 @app.get("/")

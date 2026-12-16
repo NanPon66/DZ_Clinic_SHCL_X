@@ -1,3 +1,9 @@
+from schemas.appointments import (
+    AppointmentCreate,
+    AppointmentOut,
+    AppointmentUpdate,
+    TimeSlotOut,
+)
 from schemas.auth import (
     LoginRequest,
     RefreshRequest,
@@ -11,6 +17,9 @@ from schemas.patients import PatientCreate, PatientOut, PatientUpdate
 from schemas.users import UserCreate, UserOut, UserUpdate
 
 __all__ = [
+    "AppointmentCreate",
+    "AppointmentOut",
+    "AppointmentUpdate",
     "DoctorCreate",
     "DoctorOut",
     "DoctorUpdate",
@@ -24,6 +33,7 @@ __all__ = [
     "PatientUpdate",
     "RefreshRequest",
     "RegisterRequest",
+    "TimeSlotOut",
     "TokenPairOut",
     "UserCreate",
     "UserMeOut",

@@ -5,6 +5,7 @@ import redis.asyncio as aioredis
 from fastapi import FastAPI
 
 import models  # noqa: F401
+from api.appointments import router as appointments_router
 from api.auth import router as auth_router
 from api.doctors import router as doctors_router
 from api.patients import router as patients_router
@@ -44,6 +45,7 @@ app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(doctors_router)
 app.include_router(patients_router)
+app.include_router(appointments_router)
 
 
 @app.get("/")

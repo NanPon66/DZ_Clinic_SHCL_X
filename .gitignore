@@ -6,7 +6,6 @@ venv/
 .env
 
 # SDD scratch files
-.superpowers/
 
 # Python caches & artifacts
 __pycache__/

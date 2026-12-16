@@ -13,6 +13,7 @@ from schemas.auth import (
 )
 from schemas.common import ErrorDetail, ErrorResponse, MessageResponse, PaginatedResponse
 from schemas.doctors import DoctorCreate, DoctorOut, DoctorUpdate
+from schemas.drugs import DrugInfoOut
 from schemas.patients import PatientCreate, PatientOut, PatientUpdate
 from schemas.users import UserCreate, UserOut, UserUpdate
 
@@ -23,6 +24,7 @@ __all__ = [
     "DoctorCreate",
     "DoctorOut",
     "DoctorUpdate",
+    "DrugInfoOut",
     "ErrorDetail",
     "ErrorResponse",
     "LoginRequest",

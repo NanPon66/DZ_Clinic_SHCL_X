@@ -7,6 +7,7 @@ from fastapi import FastAPI
 import models  # noqa: F401
 from api.auth import router as auth_router
 from api.doctors import router as doctors_router
+from api.patients import router as patients_router
 from api.users import router as users_router
 from core.config import settings
 from core.database import async_session_factory, init_models
@@ -42,6 +43,7 @@ configure_cors(app)
 app.include_router(auth_router)
 app.include_router(users_router)
 app.include_router(doctors_router)
+app.include_router(patients_router)
 
 
 @app.get("/")

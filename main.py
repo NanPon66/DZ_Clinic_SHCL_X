@@ -1,3 +1,4 @@
+import logging
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 
@@ -13,15 +14,22 @@ from api.patients import router as patients_router
 from api.users import router as users_router
 from core.config import settings
 from core.database import async_session_factory, init_models
+from core.depends import get_file_storage
 from core.handlers import register_exception_handlers
 from core.middleware import RequestLoggingMiddleware, configure_cors, configure_logging
 from services.auth import seed_initial_admin
+
+storage_logger = logging.getLogger("clinic_api.storage")
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     await init_models()
     await seed_initial_admin(async_session_factory)
+    try:
+        await get_file_storage().ensure_bucket()
+    except Exception as exc:
+        storage_logger.warning("storage_bucket_init_failed error=%s", exc)
     redis_client = aioredis.Redis.from_url(
         settings.REDIS_URL,
         decode_responses=True,

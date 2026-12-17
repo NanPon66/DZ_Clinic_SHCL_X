@@ -5,6 +5,7 @@ from fastapi.security import OAuth2PasswordBearer
 
 from adapters.drug_api.base import BaseDrugAdapter
 from adapters.drug_api.openfda import OpenFDADrugAdapter
+from adapters.file_storage import FileStorageAdapter, S3StorageAdapter
 from core.cache import CacheService
 from core.exceptions import ForbiddenException, UnauthorizedException
 from core.security import decode_token
@@ -21,6 +22,10 @@ def get_cache_service(request: Request) -> CacheService:
 
 def get_drug_adapter() -> BaseDrugAdapter:
     return OpenFDADrugAdapter()
+
+
+def get_file_storage() -> FileStorageAdapter:
+    return S3StorageAdapter()
 
 
 async def get_current_user(

@@ -14,6 +14,11 @@ from schemas.auth import (
 from schemas.common import ErrorDetail, ErrorResponse, MessageResponse, PaginatedResponse
 from schemas.doctors import DoctorCreate, DoctorOut, DoctorUpdate
 from schemas.drugs import DrugInfoOut
+from schemas.medical_records import (
+    MedicalRecordCreate,
+    MedicalRecordOut,
+    MedicalRecordUpdate,
+)
 from schemas.patients import PatientCreate, PatientOut, PatientUpdate
 from schemas.users import UserCreate, UserOut, UserUpdate
 
@@ -28,6 +33,9 @@ __all__ = [
     "ErrorDetail",
     "ErrorResponse",
     "LoginRequest",
+    "MedicalRecordCreate",
+    "MedicalRecordOut",
+    "MedicalRecordUpdate",
     "MessageResponse",
     "PaginatedResponse",
     "PatientCreate",

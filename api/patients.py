@@ -3,7 +3,9 @@ from fastapi import APIRouter, Depends, Path, Query, status
 from core.depends import get_current_user, require_roles
 from models.users import User, UserRole
 from schemas.common import MessageResponse, PaginatedResponse
+from schemas.medical_records import MedicalRecordOut
 from schemas.patients import PatientCreate, PatientOut, PatientUpdate
+from services.medical_records import MedicalRecordService
 from services.patients import PatientService
 
 router = APIRouter(prefix="/api/v1/patients", tags=["patients"])
@@ -56,3 +58,23 @@ async def delete_patient(
 ) -> MessageResponse:
     await service.delete_patient(patient_id)
     return MessageResponse(message="Пациент успешно удалён")
+
+
+@router.get(
+    "/{patient_id}/medical-records",
+    response_model=PaginatedResponse[MedicalRecordOut],
+    status_code=status.HTTP_200_OK,
+)
+async def get_patient_medical_history(
+    patient_id: int = Path(..., ge=1),
+    page: int = Query(1, ge=1),
+    size: int = Query(20, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
+    service: MedicalRecordService = Depends(),
+) -> PaginatedResponse[MedicalRecordOut]:
+    return await service.get_patient_history(
+        patient_id=patient_id,
+        page=page,
+        size=size,
+        current_user=current_user,
+    )
